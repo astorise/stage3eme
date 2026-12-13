@@ -1,0 +1,1 @@
+document.getElementById('reserve').addEventListener('click',()=>{const ok=document.getElementById('code').value.trim().toUpperCase()==='TEST';const status=document.getElementById('status');status.hidden=false;status.classList.toggle('ok',ok);});

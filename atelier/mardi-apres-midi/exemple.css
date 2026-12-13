@@ -1,0 +1,8 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 18px/1.5 system-ui, sans-serif; color: #14265b; background: #eff5fc; }
+main { max-width: 760px; margin: auto; padding: 28px; }
+h1 { font-size: 32px; line-height: 1.2; }
+.action { display: inline-block; background-color: #0868bd; color: white; padding: 12px 20px; border-radius: 8px; text-decoration: none; }
+a:focus-visible { outline: 3px solid #14265b; outline-offset: 4px; }
+article { background: white; padding: 16px; border: 1px solid #c9d8e9; border-radius: 10px; margin: 12px 0; }
+h2 { font-size: 24px; }

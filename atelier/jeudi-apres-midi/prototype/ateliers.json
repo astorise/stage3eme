@@ -1,0 +1,34 @@
+[
+  {
+    "nom": "Robotique",
+    "categorie": "Technique",
+    "horaire": "10h00",
+    "salle": "Salle A",
+    "description": "Découvre comment programmer un robot.",
+    "details": "Imagine une suite d’instructions pour déplacer un robot sur une grille."
+  },
+  {
+    "nom": "Design",
+    "categorie": "Création",
+    "horaire": "11h00",
+    "salle": "Salle B",
+    "description": "Imagine une interface numérique.",
+    "details": "Crée une maquette papier et teste-la avec un autre participant."
+  },
+  {
+    "nom": "Data",
+    "categorie": "Logique",
+    "horaire": "14h00",
+    "salle": "Salle C",
+    "description": "Résous des énigmes grâce aux données.",
+    "details": "Compare des résultats et construis un graphique simple."
+  },
+  {
+    "nom": "Médiation",
+    "categorie": "Humain",
+    "horaire": "15h00",
+    "salle": "Salle D",
+    "description": "Découvre comment accompagner et conseiller.",
+    "details": "Écoute un besoin et propose une solution avec un jeu de rôle."
+  }
+]

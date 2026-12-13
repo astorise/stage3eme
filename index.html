@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mission numérique · Sommaire de la semaine</title>
+  <style>
+    :root{color-scheme:light;--navy:#14265b;--blue:#0868bd;--muted:#435474;--paper:#f0f5fc;--teal:#087b71;--line:#d6e0ef}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--navy);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:1120px;margin:auto;padding:36px 24px 24px}a{color:#075aa7}a:focus-visible{outline:3px solid #0868bd;outline-offset:4px}h1,h2,h3,p{margin:0}h1{font-size:clamp(38px,6vw,68px);line-height:1.04;letter-spacing:-.045em;margin:12px 0 16px}h2{font-size:25px;line-height:1.25}h3{font-size:21px;line-height:1.25}.eyebrow{font-size:12px;font-weight:750;letter-spacing:.13em;text-transform:uppercase}.hero{background:var(--navy);color:white;padding:clamp(24px,5vw,46px);border-radius:22px;position:relative;overflow:hidden}.hero .eyebrow{color:#ffcb8d}.hero p{color:#e2ebfb;max-width:68ch}.mission{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:24px;padding-top:18px;border-top:1px solid #ffffff40;color:#fff;font-size:14px}.mission strong{font-size:19px;display:block}.intro{display:flex;justify-content:space-between;align-items:end;gap:18px;margin:34px 0 18px}.intro p{color:var(--muted);font-size:14px}.bonus{display:flex;align-items:center;gap:20px;justify-content:space-between;background:#e4f3f0;border:1px solid #b6d9d3;border-radius:16px;padding:22px;margin-top:22px}.bonus h2{color:#075e56;margin:5px 0}.bonus p{color:#315c59}.bonus .eyebrow{color:#075e56}.bonus-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex-shrink:0}.action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 15px;border-radius:9px;font-weight:650;text-decoration:none;background:#075e56;color:white}.secondary{background:white;color:#075e56;border:1px solid #9dcac4}.days{display:grid;gap:14px}.day{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;grid-template-columns:205px minmax(0,1fr);gap:20px;box-shadow:0 3px 12px #14265b08}.day-heading{padding:5px 0}.day-heading .eyebrow{color:var(--blue)}.day-heading h3{margin:5px 0}.day-heading p{color:var(--muted);font-size:14px}.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.slot{min-width:0;background:#f7faff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:11px;padding:15px;display:flex;flex-direction:column;gap:7px}.slot.pm{border-left-color:#8050b0}.slot .time{font-size:12px;letter-spacing:.035em;color:var(--muted);font-weight:700}.slot h4{font-size:17px;margin:0;line-height:1.3}.slot p{font-size:14px;color:var(--muted);flex:1}.slot-links{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:7px}.slot-links a{font-size:14px;font-weight:650;min-height:32px;display:inline-flex;align-items:center}.slot-links a:first-child{color:white;background:#075aa7;padding:7px 12px;border-radius:7px;text-decoration:none}.slot-links a:hover,.action:hover{filter:brightness(.92)}.event{grid-column:1/-1;border-left-color:#087b71;background:#f4faf8}.event .time{color:#075e56}.resources{margin:26px 0 0;padding:20px;background:white;border-radius:15px;border:1px solid var(--line)}.resources h2{font-size:20px;margin-bottom:10px}.resources nav{display:flex;flex-wrap:wrap;gap:10px 22px}.resources a{font-weight:600}.resources p{font-size:13px;color:var(--muted);margin-top:12px}footer{margin-top:22px;font-size:13px;color:var(--muted)}
+    @media(max-width:850px){.day{grid-template-columns:1fr;gap:10px}.bonus{align-items:flex-start;flex-direction:column}.bonus-actions{flex-shrink:1}.intro{align-items:start;flex-direction:column;gap:4px}}
+    @media(max-width:560px){main{padding:16px 12px}.day{padding:14px}.slots{grid-template-columns:1fr}.bonus{padding:16px}.mission{gap:12px 20px}}
+    @media print{body{background:white}main{max-width:none;padding:0}.hero{color:var(--navy);background:white;border:1px solid var(--line)}.hero .eyebrow,.hero p,.mission{color:var(--navy)}.day,.bonus{break-inside:avoid;box-shadow:none}.day{grid-template-columns:150px 1fr}.slot-links a:first-child,.action{color:var(--navy);background:white;border:1px solid var(--line)}}
+  </style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div class="eyebrow">DSI France Travail · Stage de 3ᵉ · 14–18 décembre 2026</div>
+    <h1>Mission numérique</h1>
+    <p>Découvrir, comprendre, concevoir, construire, mesurer et améliorer un produit numérique. Bienvenue dans votre semaine d'immersion !</p>
+    <div class="mission"><span><strong>2</strong> stagiaires</span><span><strong>5</strong> journées</span><span><strong>1</strong> projet pédagogique</span><span><strong>14</strong> missions bonus</span></div>
+  </header>
+  <aside class="bonus" aria-labelledby="bonus-title">
+    <div><div class="eyebrow">Espace autonomie</div><h2 id="bonus-title">Les missions bonus</h2><p>Un peu de temps libre ? Des défis de 5 à 25 minutes, en solo ou en binôme.</p></div>
+    <div class="bonus-actions"><a class="action" href="index-bonus.html">Choisir un défi →</a><a class="action secondary" href="index-bonus-autonome.html">Version hors ligne</a></div>
+  </aside>
+  <section aria-labelledby="programme">
+    <div class="intro"><div><div class="eyebrow" style="color:var(--blue)">Le parcours</div><h2 id="programme">Programme de la semaine</h2></div><p>9 h–12 h / 13 h–16 h · Horaires indicatifs</p></div>
+    <div class="days">
+      <article class="day"><header class="day-heading"><div class="eyebrow">Jour 01 · 14 décembre</div><h3>Lundi</h3><p>Découvrir</p></header><div class="slots">
+        <section class="slot"><div class="time">MATIN · 09 h–12 h</div><h4>France Travail et la DSI</h4><p>Accueil, visite, missions du service public et organisation informatique.</p><div class="slot-links"><a href="index-lundi-matin.html">Sommaire du matin</a><a href="presentation.html">Diapositives →</a></div></section>
+        <section class="slot pm"><div class="time">APRÈS-MIDI · 13 h–16 h</div><h4>Internet, agilité et métiers</h4><p>Présentation du mini-projet, fonctionnement du Web, Scrum et métiers du numérique.</p><div class="slot-links"><a href="index-apres-midi.html">Sommaire de l'après-midi</a><a href="presentation-apres-midi.html">Diapositives →</a></div></section>
+      </div></article>
+      <article class="day"><header class="day-heading"><div class="eyebrow">Jour 02 · 15 décembre</div><h3>Mardi</h3><p>Concevoir</p></header><div class="slots">
+        <section class="slot"><div class="time">MATIN · 09 h–12 h</div><h4>UX, UI et accessibilité</h4><p>Observation d'une mêlée, Design System, expérience utilisateur et tests d'accessibilité.</p><div class="slot-links"><a href="index-mardi-matin.html">Sommaire du matin</a><a href="presentation-mardi-matin.html">Diapositives →</a></div></section>
+        <section class="slot pm"><div class="time">APRÈS-MIDI · 13 h–16 h</div><h4>Du besoin à la maquette</h4><p>Entretien métier, Google Stitch avec le tuteur, restitution et découverte du HTML/CSS.</p><div class="slot-links"><a href="index-mardi-apres-midi.html">Sommaire de l'après-midi</a><a href="presentation-mardi-apres-midi.html">Diapositives →</a></div></section>
+      </div></article>
+      <article class="day"><header class="day-heading"><div class="eyebrow">Jour 03 · 16 décembre</div><h3>Mercredi</h3><p>Explorer</p></header><div class="slots">
+        <section class="slot event"><div class="time">JOURNÉE ORGANISÉE SUR SITE</div><h4>Intelligence artificielle</h4><p>Conférences, démonstrations et échanges. Mission reporter : noter un problème traité par l'IA, une solution, un avantage et une limite.</p><div class="slot-links"><a href="journal-stage.md">Journal de stage</a></div></section>
+      </div></article>
+      <article class="day"><header class="day-heading"><div class="eyebrow">Jour 04 · 17 décembre</div><h3>Jeudi</h3><p>Construire</p></header><div class="slots">
+        <section class="slot"><div class="time">MATIN · 09 h–12 h</div><h4>Développement et infrastructure</h4><p>Algorithmique, JavaScript, cybersécurité, serveurs, cloud et DevOps.</p><div class="slot-links"><a href="index-jeudi-matin.html">Sommaire du matin</a><a href="presentation-jeudi-matin.html">Diapositives →</a></div></section>
+        <section class="slot pm"><div class="time">APRÈS-MIDI · 13 h–16 h</div><h4>Réalisation du prototype</h4><p>Développement en binôme, tests, corrections et publication sur GitHub Pages.</p><div class="slot-links"><a href="index-jeudi-apres-midi.html">Sommaire de l'après-midi</a><a href="presentation-jeudi-apres-midi.html">Diapositives →</a></div></section>
+      </div></article>
+      <article class="day"><header class="day-heading"><div class="eyebrow">Jour 05 · 18 décembre</div><h3>Vendredi</h3><p>Mesurer et améliorer</p></header><div class="slots">
+        <section class="slot"><div class="time">MATIN · 09 h–12 h</div><h4>Mesure d'audience et A/B Testing</h4><p>Événements, KPI, tunnels de conversion, analyse et expérimentation.</p><div class="slot-links"><a href="index-vendredi-matin.html">Sommaire du matin</a><a href="presentation-vendredi-matin.html">Diapositives →</a></div></section>
+        <section class="slot pm"><div class="time">APRÈS-MIDI · 13 h–16 h</div><h4>Roadmap et restitution</h4><p>Évolutions, MoSCoW, RICE, présentation au métier et rétrospective.</p><div class="slot-links"><a href="index-vendredi-apres-midi.html">Sommaire de l'après-midi</a><a href="presentation-vendredi-apres-midi.html">Diapositives →</a></div></section>
+      </div></article>
+    </div>
+  </section>
+  <section class="resources" aria-labelledby="resources-title"><h2 id="resources-title">Ressources transverses</h2><nav aria-label="Ressources transverses"><a href="journal-stage.md">Journal de stage</a><a href="presentation-bonus.html">Briefing des missions bonus</a><a href="atelier/bonus/FICHES-DEFIS.md">Fiches de défis sur papier</a><a href="atelier/bonus/CARNET-BONUS.md">Carnet de missions</a></nav><p>Les guides animateur et les questionnaires se trouvent dans les sommaires des demi-journées. Les quiz avec leurs réponses ne doivent pas être projetés directement.</p></section>
+  <footer>Mission numérique · Support pédagogique non officiel · Les contenus et données des ateliers sont fictifs.</footer>
+</main>
+</body>
+</html>

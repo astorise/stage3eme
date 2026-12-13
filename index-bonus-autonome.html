@@ -1,0 +1,636 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mission numérique · Missions bonus</title><style>*{box-sizing:border-box} :root{font:17px/1.5 system-ui,sans-serif;color:#14265b;background:#f0f5fb;--blue:#0868bd;--teal:#087b71;--ink:#14265b} body{margin:0} main{max-width:1120px;margin:auto;padding:24px} header{background:#14265b;color:white;padding:30px 32px;border-radius:20px;margin-bottom:24px} h1{font-size:clamp(2rem,4vw,3rem);line-height:1.1;margin:.3em 0} h2,h3{line-height:1.2} .eyebrow{letter-spacing:.13em;font-weight:800;font-size:.8rem;color:#ffc182} header a{color:white} .headlinks{display:flex;flex-wrap:wrap;gap:18px} a{color:#075aab} button,select,input{font:inherit} button{cursor:pointer;background:var(--blue);color:white;border:2px solid transparent;border-radius:8px;padding:8px 13px} button.secondary{background:white;color:var(--ink);border-color:#9cabc0} button:disabled{opacity:.55;cursor:not-allowed} :focus-visible{outline:3px solid #c05000;outline-offset:3px} .controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end} label{display:block;font-weight:600} select{display:block;padding:7px;border:1px solid #8899b0;border-radius:8px;background:white;color:var(--ink);max-width:100%} .catalog{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px} .tile,#challenge{background:white;border:1px solid #b9c9de;border-radius:14px;padding:18px} .tile{display:flex;flex-direction:column;align-items:start} .tile h3{margin:.45em 0} .tile p{margin:.3em 0 .8em;flex:1} .meta{font-size:.86rem;color:#435474} .done{font-weight:bold;color:#08695f} .icon{font-size:1.6rem} #challenge{margin-top:24px;scroll-margin-top:12px} .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0} .feedback{border-left:4px solid #087b71;background:#eaf5f3;padding:12px;margin:12px 0;white-space:pre-wrap} .hint{border-left:4px solid #b66a25;background:#fff2df;padding:12px;margin:12px 0} pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef3f8;border-radius:8px;padding:14px;font-size:.95rem} .options{display:grid;gap:9px;max-width:680px} .options button{text-align:left;white-space:pre-wrap} .options button.correct{border-color:#087b71;background:#e6f4f0;color:#09564f} .options button.wrong{border-color:#a32b36;background:#ffedf0;color:#7a1521} .board{display:grid;gap:4px;width:min(100%,350px);margin:14px 0}.board.robot{grid-template-columns:repeat(5,1fr)}.board.pixel{grid-template-columns:repeat(7,1fr)}.cell{aspect-ratio:1;display:grid;place-items:center;background:#e4edf7;border:1px solid #9aacc5;border-radius:6px;color:#14265b;min-width:0;padding:0}.cell.wall{background:#35455d;color:white}.cell.goal{background:#e2f5ee;color:#08695f}.cell.current{border:3px solid #0868bd}.cell.on{background:#14265b;color:white}.cell.off{background:white;color:#14265b}.directions button{min-width:48px} .order-row,.option-row,.checkrow{padding:10px;border:1px solid #cbd6e4;border-radius:8px;margin:7px 0}.order-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.order-row span{flex:1;min-width:160px}.option-row label,.checkrow label{display:flex;gap:10px;align-items:center;font-weight:normal}.option-row input,.checkrow input{width:20px;height:20px;flex-shrink:0}.checkrow span{flex:1} footer{font-size:.85rem;color:#435474;margin-top:30px} [hidden]{display:none!important} @media(max-width:500px){main{padding:12px}header{padding:20px}.tile,#challenge{padding:13px}} @media print{header{background:white;color:black;padding:0}.controls,.headlinks,button,footer{display:none}.catalog{display:block}.tile{break-inside:avoid} #challenge{break-before:page}}
+</style></head><body><main><header><p class="eyebrow">MISSION NUMÉRIQUE / VOLUME 09</p><h1>Les missions bonus</h1><p>Un peu de temps libre ? Choisis ton défi. Solo ou duo, sans compte, sans Internet.</p></header><section aria-labelledby="choice"><h2 id="choice">Choisir une mission</h2><p>Tu peux t’arrêter à tout moment. Si tu bloques, utilise un indice. Si cela ne suffit pas, passe à un autre défi et note ta question.</p><div class="controls"><label>Temps disponible <select id="duration"><option value="99">Tout</option><option value="10">5–10 min</option><option value="15">Jusqu’à 15 min</option><option value="30">Jusqu’à 30 min</option></select></label><label>Thème <select id="theme"><option value="all">Tous</option></select></label><button id="export" type="button">Exporter mon carnet</button></div><p id="progress" role="status">0 mission terminée.</p><div id="catalog" class="catalog"></div></section><section id="challenge" hidden aria-labelledby="mission-title"></section><footer>Exercices et données fictifs · Aucun compte, aucun traceur, aucune transmission · La progression est effacée en fermant ou rechargeant la page.</footer></main><script>window.MISSIONS = [
+  {
+    "id": "robot",
+    "title": "Mission robot : sortir du labyrinthe",
+    "theme": "Algorithmique",
+    "day": "Dès lundi",
+    "mins": 10,
+    "mode": "Solo ou duo",
+    "kind": "robot",
+    "icon": "🤖",
+    "desc": "Programme un robot pour atteindre la sortie sans toucher les obstacles.",
+    "hint": "La route passe par la ligne 3, puis la colonne 5.",
+    "solution": "Depuis (1,1) : → → ↓ ↓ → → ↓ ↓. Tu arrives en (5,5) en 8 déplacements.",
+    "paper": "Dessine une grille de 5 × 5. Départ L1 C1, arrivée L5 C5. Obstacles : L1 C4, L2 C1, L2 C2, L2 C4, L4 C2, L4 C3, L4 C4. Écris une suite de flèches avant de la jouer. Trouve un chemin de 8 déplacements."
+  },
+  {
+    "id": "pixels",
+    "title": "Pixel secret : le dessin codé",
+    "theme": "Données",
+    "day": "Dès lundi",
+    "mins": 10,
+    "mode": "Solo ou duo",
+    "kind": "pixels",
+    "icon": "🎨",
+    "desc": "Reconstitue une image à partir d’un tableau de 0 et de 1.",
+    "hint": "Le premier caractère de chaque ligne correspond à la case la plus à gauche.",
+    "solution": "Les sept lignes sont 0110110 / 1111111 / 1111111 / 0111110 / 0011100 / 0001000 / 0000000 : un cœur. Chaque 1 est un pixel allumé.",
+    "paper": "Sur une grille de 7 × 7, colorie les cases correspondant aux 1 : 0110110, 1111111, 1111111, 0111110, 0011100, 0001000, 0000000. Invente ensuite ton dessin en 0 et 1."
+  },
+  {
+    "id": "internet",
+    "title": "Le paquet perdu",
+    "theme": "Internet",
+    "day": "Après lundi après-midi",
+    "mins": 10,
+    "mode": "Solo ou duo",
+    "kind": "order",
+    "icon": "🌐",
+    "desc": "Remets dans l’ordre les étapes simplifiées d’une première consultation Web.",
+    "hint": "Le DNS sert à trouver l’adresse du serveur, avant la requête HTTP.",
+    "solution": "Saisir l’URL → Résoudre le nom via DNS → Établir la connexion sécurisée → Envoyer la requête HTTP → Recevoir les fichiers → Afficher la page.",
+    "steps": [
+      "Saisir l’URL",
+      "Résoudre le nom via DNS",
+      "Établir la connexion sécurisée",
+      "Envoyer la requête HTTP",
+      "Recevoir les fichiers",
+      "Afficher la page"
+    ],
+    "initial": [
+      3,
+      5,
+      1,
+      4,
+      0,
+      2
+    ],
+    "paper": "Écris les six actions dans l’ordre : recevoir les fichiers ; saisir l’URL ; envoyer la requête HTTP ; afficher la page ; résoudre le nom via DNS ; établir la connexion sécurisée. Hypothèse : première visite, sans cache ni redirection."
+  },
+  {
+    "id": "binaire",
+    "title": "Message venu de l’espace",
+    "theme": "Données",
+    "day": "Dès lundi",
+    "mins": 5,
+    "mode": "Solo ou duo",
+    "kind": "quiz",
+    "icon": "🛰️",
+    "desc": "Décode quatre messages binaires. Les poids de gauche à droite sont 8, 4, 2, 1.",
+    "qs": [
+      {
+        "prompt": "0101 vaut…",
+        "options": [
+          "4",
+          "5",
+          "6",
+          "9"
+        ],
+        "answer": 1,
+        "why": "4 + 1 = 5.",
+        "hint": "Additionne seulement les poids des positions à 1."
+      },
+      {
+        "prompt": "Quelle écriture représente 9 ?",
+        "options": [
+          "1001",
+          "0110",
+          "1010",
+          "1111"
+        ],
+        "answer": 0,
+        "why": "8 + 1 = 9.",
+        "hint": "9 = 8 + 1."
+      },
+      {
+        "prompt": "1110 vaut…",
+        "options": [
+          "7",
+          "12",
+          "14",
+          "15"
+        ],
+        "answer": 2,
+        "why": "8 + 4 + 2 = 14.",
+        "hint": "Le dernier bit vaut zéro."
+      },
+      {
+        "prompt": "Quel est le plus grand nombre sur 4 bits ?",
+        "options": [
+          "8",
+          "10",
+          "16",
+          "15"
+        ],
+        "answer": 3,
+        "why": "8 + 4 + 2 + 1 = 15.",
+        "hint": "Allume les quatre bits."
+      }
+    ]
+  },
+  {
+    "id": "cyber",
+    "title": "Détectives du phishing",
+    "theme": "Cybersécurité",
+    "day": "Dès lundi",
+    "mins": 10,
+    "mode": "Solo ou duo",
+    "kind": "quiz",
+    "icon": "🕵️",
+    "desc": "Analyse quatre situations fictives. Aucun lien réel à ouvrir.",
+    "qs": [
+      {
+        "prompt": "Un SMS prétend que ton compte sera fermé dans 5 minutes et demande ton code.",
+        "options": [
+          "Envoyer le code",
+          "Cliquer sur le lien",
+          "Vérifier via le canal officiel et signaler",
+          "Transférer le code à un ami"
+        ],
+        "answer": 2,
+        "why": "Ne communique jamais un code de connexion.",
+        "hint": "Urgence et demande de secret sont des signaux."
+      },
+      {
+        "prompt": "Un inconnu t’envoie une pièce jointe inattendue.",
+        "options": [
+          "L’ouvrir pour voir",
+          "Ne pas l’ouvrir et demander conseil",
+          "La publier",
+          "Désactiver les protections"
+        ],
+        "answer": 1,
+        "why": "Une pièce jointe inattendue mérite une vérification.",
+        "hint": "Vérifie l’expéditeur par un autre canal."
+      },
+      {
+        "prompt": "Une page avec HTTPS demande ton mot de passe habituel.",
+        "options": [
+          "HTTPS garantit tout",
+          "Réutiliser son mot de passe habituel",
+          "Tester plusieurs comptes",
+          "Vérifier le site avant toute saisie"
+        ],
+        "answer": 3,
+        "why": "HTTPS protège le transport, pas la fiabilité du propriétaire.",
+        "hint": "Le cadenas ne suffit pas."
+      },
+      {
+        "prompt": "Le code d’un site statique contient une clé secrète.",
+        "options": [
+          "Ne pas publier et prévenir le tuteur",
+          "La masquer en CSS",
+          "La renommer",
+          "La mettre dans un commentaire"
+        ],
+        "answer": 0,
+        "why": "Le navigateur reçoit les fichiers publics ; un secret ne doit pas y figurer.",
+        "hint": "Ce qui est téléchargé est lisible."
+      }
+    ]
+  },
+  {
+    "id": "ux",
+    "title": "Le pire écran du monde",
+    "theme": "UX / UI",
+    "day": "Après mardi matin",
+    "mins": 15,
+    "mode": "Solo ou duo",
+    "kind": "quiz",
+    "icon": "🧩",
+    "desc": "Repère les défauts de conception d’un site fictif de réservation.",
+    "qs": [
+      {
+        "prompt": "Un écran affiche un bouton « OK » sans contexte. Quelle correction ?",
+        "options": [
+          "Supprimer le bouton",
+          "Le renommer « Réserver une place »",
+          "Ajouter une animation",
+          "Le rendre minuscule"
+        ],
+        "answer": 1,
+        "why": "Un libellé précis annonce le résultat de l’action.",
+        "hint": "Que va-t-il se passer au clic ?"
+      },
+      {
+        "prompt": "Un champ de formulaire a seulement « ... » en placeholder.",
+        "options": [
+          "Ajouter un libellé visible associé au champ",
+          "Mettre le champ en rouge",
+          "Ajouter un GIF",
+          "Supprimer le clavier"
+        ],
+        "answer": 0,
+        "why": "Un libellé persistant aide tous les utilisateurs.",
+        "hint": "Le texte doit expliquer ce que l’on attend."
+      },
+      {
+        "prompt": "Une erreur n’est indiquée que par un point rouge.",
+        "options": [
+          "Ajouter du vert",
+          "Faire clignoter",
+          "Ajouter un message textuel explicite",
+          "Cacher le point"
+        ],
+        "answer": 2,
+        "why": "Ne pas dépendre uniquement de la couleur.",
+        "hint": "Et si la personne ne distingue pas la couleur ?"
+      },
+      {
+        "prompt": "Le filtre est inutilisable sans souris.",
+        "options": [
+          "Acheter une souris",
+          "Ignorer ce cas",
+          "Supprimer tous les filtres",
+          "Rendre le filtre utilisable au clavier"
+        ],
+        "answer": 3,
+        "why": "Une interaction doit être utilisable au clavier.",
+        "hint": "Pense à Tab et Entrée."
+      }
+    ]
+  },
+  {
+    "id": "html",
+    "title": "Le musée des balises",
+    "theme": "HTML / CSS",
+    "day": "Après mardi après-midi",
+    "mins": 5,
+    "mode": "Solo",
+    "kind": "quiz",
+    "icon": "🏛️",
+    "desc": "Associe les bons outils aux bons usages, sans exécuter de code inconnu.",
+    "qs": [
+      {
+        "prompt": "Quelle balise représente un titre principal ?",
+        "options": [
+          "<p>",
+          "<h1>",
+          "<button>",
+          "<img>"
+        ],
+        "answer": 1,
+        "why": "h1 est le titre principal de la page.",
+        "hint": "h signifie heading."
+      },
+      {
+        "prompt": "Comment changer une couleur de texte en CSS ?",
+        "options": [
+          "color: blue;",
+          "background-image: blue;",
+          "font-size: blue;",
+          "text: blue;"
+        ],
+        "answer": 0,
+        "why": "color règle la couleur du texte.",
+        "hint": "Cherche la propriété de couleur."
+      },
+      {
+        "prompt": "Quelle balise utiliser pour une action ?",
+        "options": [
+          "<div>",
+          "<span>",
+          "<button>",
+          "<h2>"
+        ],
+        "answer": 2,
+        "why": "button fournit une sémantique et une interaction clavier natives.",
+        "hint": "Utilise un élément natif."
+      },
+      {
+        "prompt": "Pour une image informative, que faut-il prévoir ?",
+        "options": [
+          "Un nom de fichier secret",
+          "Une largeur de 1 pixel",
+          "Une animation",
+          "Un texte alternatif pertinent"
+        ],
+        "answer": 3,
+        "why": "Un texte alternatif décrit l’information utile de l’image.",
+        "hint": "Que faut-il comprendre si l’image ne s’affiche pas ?"
+      }
+    ]
+  },
+  {
+    "id": "debug",
+    "title": "Chasse aux bugs JavaScript",
+    "theme": "JavaScript",
+    "day": "Après jeudi matin",
+    "mins": 15,
+    "mode": "Solo ou duo",
+    "kind": "quiz",
+    "icon": "🐛",
+    "desc": "Lis les petits extraits, prédis le résultat, puis trouve les corrections.",
+    "qs": [
+      {
+        "prompt": "let total = 2; total += 3;\nQuelle est la valeur de total ?",
+        "options": [
+          "2",
+          "3",
+          "5",
+          "23"
+        ],
+        "answer": 2,
+        "why": "+= additionne ici deux nombres.",
+        "hint": "Pars de 2 et ajoute 3."
+      },
+      {
+        "prompt": "const ages = [12, 14, 16];\nQuelle est la valeur de ages[0] ?",
+        "options": [
+          "0",
+          "12",
+          "14",
+          "16"
+        ],
+        "answer": 1,
+        "why": "Les indices d’un tableau commencent à zéro.",
+        "hint": "L’index 0 est le premier élément."
+      },
+      {
+        "prompt": "if (score > 10) { … }\nLe bloc doit aussi s’exécuter pour 10. Que changer ?",
+        "options": [
+          "score >= 10",
+          "score < 10",
+          "score === 0",
+          "score > 100"
+        ],
+        "answer": 0,
+        "why": ">= signifie supérieur ou égal.",
+        "hint": "Inclure la valeur limite."
+      },
+      {
+        "prompt": "const noms = [\"Robotique\", \"Design\"];\nQuelle expression compte les éléments ?",
+        "options": [
+          "noms.size",
+          "noms.count()",
+          "noms[2]",
+          "noms.length"
+        ],
+        "answer": 3,
+        "why": "length vaut ici 2.",
+        "hint": "C’est la propriété de longueur du tableau."
+      }
+    ]
+  },
+  {
+    "id": "json",
+    "title": "Enquête dans les données JSON",
+    "theme": "API / données",
+    "day": "Après jeudi matin",
+    "mins": 10,
+    "mode": "Solo ou duo",
+    "kind": "quiz",
+    "icon": "🔎",
+    "desc": "Utilise le catalogue fictif suivant pour résoudre l’enquête.",
+    "context": "[{\"nom\":\"Robotique\",\"places\":4,\"cat\":\"Technique\"},\n {\"nom\":\"Design\",\"places\":0,\"cat\":\"Création\"},\n {\"nom\":\"Data\",\"places\":2,\"cat\":\"Technique\"}]",
+    "qs": [
+      {
+        "prompt": "Combien d’ateliers contient ce tableau ?",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "6"
+        ],
+        "answer": 1,
+        "why": "Trois objets dans le tableau.",
+        "hint": "Compte les objets."
+      },
+      {
+        "prompt": "Quel atelier est complet ?",
+        "options": [
+          "Robotique",
+          "Data",
+          "Design",
+          "Tous"
+        ],
+        "answer": 2,
+        "why": "Design a 0 place disponible.",
+        "hint": "Cherche places: 0."
+      },
+      {
+        "prompt": "Combien de places restent en tout ?",
+        "options": [
+          "6",
+          "4",
+          "3",
+          "2"
+        ],
+        "answer": 0,
+        "why": "4 + 0 + 2 = 6.",
+        "hint": "Additionne les places."
+      },
+      {
+        "prompt": "Quels ateliers appartiennent à Technique ?",
+        "options": [
+          "Design et Data",
+          "Robotique et Design",
+          "Tous",
+          "Robotique et Data"
+        ],
+        "answer": 3,
+        "why": "Les catégories des deux objets correspondent.",
+        "hint": "Regarde le champ cat."
+      }
+    ]
+  },
+  {
+    "id": "metrics",
+    "title": "Les mystères du tableau de bord",
+    "theme": "Analytics",
+    "day": "Après vendredi matin",
+    "mins": 10,
+    "mode": "Solo ou duo",
+    "kind": "quiz",
+    "icon": "📊",
+    "desc": "Résous les énigmes à partir de chiffres fictifs.",
+    "context": "Mobile : 600 visites, 60 conversions.\nOrdinateur : 400 visites, 120 conversions.",
+    "qs": [
+      {
+        "prompt": "Quel est le taux mobile ?",
+        "options": [
+          "6 %",
+          "10 %",
+          "30 %",
+          "60 %"
+        ],
+        "answer": 1,
+        "why": "60 / 600 × 100 = 10 %.",
+        "hint": "Divise conversions par visites."
+      },
+      {
+        "prompt": "Quel est le taux global ?",
+        "options": [
+          "20 %",
+          "30 %",
+          "10 %",
+          "18 %"
+        ],
+        "answer": 3,
+        "why": "180 / 1 000 × 100 = 18 %.",
+        "hint": "Additionne numérateurs et dénominateurs."
+      },
+      {
+        "prompt": "Quel segment a le taux le plus élevé ?",
+        "options": [
+          "Ordinateur",
+          "Mobile",
+          "Identiques",
+          "Impossible à calculer"
+        ],
+        "answer": 0,
+        "why": "Ordinateur : 120/400 = 30 %.",
+        "hint": "Calcule les deux taux."
+      },
+      {
+        "prompt": "Cette différence prouve-t-elle que le filtre mobile est mauvais ?",
+        "options": [
+          "Oui",
+          "Oui si le site est beau",
+          "Non, c’est une hypothèse à vérifier",
+          "Oui si on a 1000 visites"
+        ],
+        "answer": 2,
+        "why": "Une différence observée ne prouve pas sa cause.",
+        "hint": "Observation ≠ causalité."
+      }
+    ]
+  },
+  {
+    "id": "ab",
+    "title": "Le faux gagnant de l’A/B Test",
+    "theme": "Expérimentation",
+    "day": "Après vendredi matin",
+    "mins": 10,
+    "mode": "Solo",
+    "kind": "quiz",
+    "icon": "🧪",
+    "desc": "Déjoue les conclusions trop rapides.",
+    "qs": [
+      {
+        "prompt": "A : 12/100. B : 18/100. Quel est l’écart en points ?",
+        "options": [
+          "50",
+          "18",
+          "6",
+          "12"
+        ],
+        "answer": 2,
+        "why": "18 − 12 = 6 points de pourcentage.",
+        "hint": "Soustrais les pourcentages."
+      },
+      {
+        "prompt": "Quel est le gain relatif de B par rapport à A ?",
+        "options": [
+          "6 %",
+          "50 %",
+          "150 %",
+          "18 %"
+        ],
+        "answer": 1,
+        "why": "(18 − 12) / 12 × 100 = 50 %.",
+        "hint": "Divise l’écart par le taux initial."
+      },
+      {
+        "prompt": "A : 1/5, B : 2/5. Peut-on proclamer B gagnante ?",
+        "options": [
+          "Oui toujours",
+          "Oui si B est plus récente",
+          "Oui car 2 > 1",
+          "Non, l’échantillon est minuscule"
+        ],
+        "answer": 3,
+        "why": "Le hasard peut expliquer l’écart.",
+        "hint": "Cinq visites par groupe donnent peu d’information."
+      },
+      {
+        "prompt": "Pour comparer les libellés de boutons, que changer ?",
+        "options": [
+          "Le libellé uniquement, dans cet exercice",
+          "Tout le site en même temps",
+          "Le public cible pour B",
+          "La durée seulement pour A"
+        ],
+        "answer": 0,
+        "why": "Changer un seul facteur facilite l’interprétation.",
+        "hint": "Garde les autres conditions comparables."
+      }
+    ]
+  },
+  {
+    "id": "road",
+    "title": "Le défi de la roadmap impossible",
+    "theme": "Produit",
+    "day": "Après lundi après-midi (bonus vendredi)",
+    "mins": 15,
+    "mode": "Duo ou solo",
+    "kind": "capacity",
+    "icon": "🗺️",
+    "desc": "Tu as 5 jours-personne. Compose une prochaine version utile et réaliste.",
+    "hint": "Les deux indispensables coûtent 3 jours au total. Il te reste 2 jours.",
+    "solution": "Corriger le clavier (1) + corriger le bug de chargement (2) + simplifier le filtre (2) = 5 jours, valeur 18. C’est la meilleure combinaison du jeu.",
+    "paper": "Capacité 5 jours. Choisir les deux indispensables : clavier (1 j, valeur 6), bug de chargement (2 j, valeur 6). Autres idées : filtre mobile (2 j, valeur 6), libellé (1 j, valeur 2), mode sombre (2 j, valeur 2), favoris (3 j, valeur 3). Maximiser la valeur sans dépasser 5 jours."
+  },
+  {
+    "id": "design",
+    "title": "Inventer l’application de 2035",
+    "theme": "Créativité / UX",
+    "day": "Dès lundi",
+    "mins": 25,
+    "mode": "Solo ou duo",
+    "kind": "creative",
+    "icon": "🚀",
+    "desc": "Imagine une application utile aux collégiens de demain, sur papier ou dans un éditeur local.",
+    "tasks": [
+      "Choisis un problème concret du quotidien, sans nommer de vraie personne.",
+      "Décris l’utilisateur fictif et son besoin en une phrase.",
+      "Dessine deux écrans : accueil et résultat.",
+      "Choisis un bouton principal et écris son libellé.",
+      "Imagine un test utilisateur et un indicateur de réussite."
+    ],
+    "criteria": [
+      "Le problème est clair et réaliste.",
+      "Les deux écrans montrent un parcours compréhensible.",
+      "L’action principale est explicite et accessible.",
+      "Le test et l’indicateur répondent au problème."
+    ],
+    "sample": "Exemple : un planning des devoirs fictif. Accueil : liste des matières ; résultat : tâches de la semaine. Bouton « Voir mes tâches ». Mesure : part des essais où une tâche est trouvée sans aide."
+  },
+  {
+    "id": "pitch",
+    "title": "Mission bande dessinée : un bug en production",
+    "theme": "Communication",
+    "day": "Dès lundi",
+    "mins": 20,
+    "mode": "Duo ou solo",
+    "kind": "creative",
+    "icon": "💬",
+    "desc": "Raconte en six cases comment une équipe produit résout un incident fictif.",
+    "tasks": [
+      "Case 1 : un utilisateur rencontre un problème.",
+      "Case 2 : l’équipe reformule le problème.",
+      "Case 3 : un développeur propose une correction.",
+      "Case 4 : un testeur vérifie la correction.",
+      "Case 5 : l’équipe publie la correction.",
+      "Case 6 : l’utilisateur confirme le résultat."
+    ],
+    "criteria": [
+      "Les six étapes sont visibles.",
+      "Au moins trois métiers sont identifiables.",
+      "Aucune information réelle ni critique d’un collègue.",
+      "La fin montre comment vérifier que la correction fonctionne."
+    ],
+    "sample": "Exemple : un bouton ne réagit pas au clavier ; l’équipe reproduit le bug, remplace le contrôle par un bouton natif, teste Tab/Entrée, déploie et refait le parcours."
+  }
+];
+</script><script>'use strict';
+const missions=window.MISSIONS, $=id=>document.getElementById(id), completed=new Set();
+const catalog=$('catalog'), challenge=$('challenge');
+function el(tag,txt='',cls=''){const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e;}
+function btn(txt,fn,secondary=false){const b=el('button',txt,secondary?'secondary':'');b.type='button';b.addEventListener('click',fn);return b;}
+function add(parent,...children){parent.append(...children);return parent;}
+function status(parent){const e=el('p','','feedback');e.setAttribute('role','status');e.hidden=true;parent.append(e);return txt=>{e.hidden=false;e.textContent=txt;};}
+function hint(parent,text){let b=btn('Afficher un indice',()=>{h.hidden=!h.hidden;b.textContent=h.hidden?'Afficher un indice':'Masquer l’indice';},true),h=el('p',text,'hint');h.hidden=true;parent.append(b,h);}
+function mark(m){if(!completed.has(m.id)){completed.add(m.id);renderCatalog();}}
+function renderCatalog(){catalog.replaceChildren();let filtered=missions.filter(m=>m.mins<=Number($('duration').value)&&($('theme').value==='all'||m.theme===$('theme').value));for(const m of filtered){const tile=el('article','','tile');const icon=el('span',m.icon,'icon');icon.setAttribute('aria-hidden','true');add(tile,icon,el('div',m.mins+' min · '+m.mode,'meta'),el('h3',m.title),el('p',m.desc),el('div',m.day,'meta'));if(completed.has(m.id))tile.append(el('p','✓ Terminée','done'));tile.append(btn(completed.has(m.id)?'Rejouer':'Commencer',()=>open(m)));catalog.append(tile);}if(!filtered.length)catalog.append(el('p','Aucun défi pour cette combinaison de filtres.'));$('progress').textContent=`${completed.size} / ${missions.length} missions terminées.`;}
+function open(m){challenge.hidden=false;challenge.replaceChildren();let title=el('h2',m.title);title.id='mission-title';title.tabIndex=-1;add(challenge,btn('← Revenir au catalogue',()=>{challenge.hidden=true;$('choice').tabIndex=-1;$('choice').focus();$('choice').scrollIntoView();},true),title,el('p',`${m.mins} min · ${m.mode} · ${m.day}`,'meta'),el('p',m.desc));const body=el('div');challenge.append(body);({quiz:quiz,robot:robot,pixels:pixels,order:order,capacity:capacity,creative:creative}[m.kind])(body,m);title.focus();challenge.scrollIntoView({block:'start'});}
+function quiz(root,m){if(m.context)root.append(el('pre',m.context));let idx=0;const question=el('div');root.append(question);function display(){question.replaceChildren();const q=m.qs[idx];if(!q){question.append(el('h3','Mission terminée !'),el('p','Tu as résolu les '+m.qs.length+' énigmes. Note une découverte dans ton carnet.'),btn('Rejouer',()=>{idx=0;display();},true));mark(m);return;}add(question,el('h3',`Énigme ${idx+1} / ${m.qs.length}`),el('pre',q.prompt));const answers=el('div','','options');question.append(answers);let solved=false;let next=btn(idx===m.qs.length-1?'Terminer':'Énigme suivante',()=>{idx++;display();question.querySelector('h3').tabIndex=-1;question.querySelector('h3').focus();});next.disabled=true;const feedback=status(question);q.options.forEach((op,i)=>{const b=btn(String.fromCharCode(65+i)+'. '+op,()=>{if(solved)return;if(i===q.answer){solved=true;b.classList.add('correct');feedback('Bonne réponse ! '+q.why);for(const other of answers.querySelectorAll('button'))other.disabled=true;next.disabled=false;next.focus();}else{b.classList.add('wrong');feedback('Pas encore. Réessaie ou ouvre l’indice.');b.setAttribute('aria-label',op+' — réponse incorrecte');}},true);answers.append(b);});hint(question,q.hint);question.append(next);}display();}
+function robot(root,m){const walls=new Set(['0,3','1,0','1,1','1,3','3,1','3,2','3,3']);let queue=[];const dir={'↑':[-1,0],'↓':[1,0],'←':[0,-1],'→':[0,1]};let pos=[0,0];root.append(el('p','Le départ est en haut à gauche, la sortie en bas à droite. Prépare tes instructions, puis exécute-les. Les murs sont marqués ×. Objectif : 8 mouvements.'));const board=el('div','','board robot');board.setAttribute('role','img');root.append(board);const line=el('p');root.append(line);function draw(){board.replaceChildren();board.setAttribute('aria-label',`Grille 5 par 5. Robot ligne ${pos[0]+1}, colonne ${pos[1]+1}. Arrivée ligne 5, colonne 5. Obstacles : L1 C4, L2 C1, L2 C2, L2 C4, L4 C2, L4 C3, L4 C4.`);for(let y=0;y<5;y++)for(let x=0;x<5;x++){let wall=walls.has(`${y},${x}`), goal=y===4&&x===4,current=y===pos[0]&&x===pos[1];const cell=el('span',current?'🤖':wall?'×':goal?'🏁':'·','cell'+(wall?' wall':'')+(goal?' goal':'')+(current?' current':''));cell.setAttribute('aria-hidden','true');board.append(cell);}line.textContent=`Programme (${queue.length} / 20) : ${queue.join(' ')||'vide'}`;}const controls=el('div','','row directions');root.append(controls);let feedback=status(root);for(const k of Object.keys(dir)){const b=btn(k,()=>{if(queue.length<20)queue.push(k);pos=[0,0];draw();feedback('Instruction ajoutée.');});b.setAttribute('aria-label',({'↑':'Haut','↓':'Bas','←':'Gauche','→':'Droite'})[k]);controls.append(b);}controls.append(btn('Effacer la dernière',()=>{queue.pop();pos=[0,0];draw();feedback('Dernière instruction retirée.');},true),btn('Réinitialiser',()=>{queue=[];pos=[0,0];draw();feedback('Programme vide.');},true));root.append(btn('Exécuter le programme',()=>{pos=[0,0];for(let i=0;i<queue.length;i++){let d=dir[queue[i]],n=[pos[0]+d[0],pos[1]+d[1]];if(n.some(v=>v<0||v>4)||walls.has(n.join(','))){draw();feedback(`Obstacle ou bord à l’instruction ${i+1}. Le robot s’arrête. Corrige le programme.`);return;}pos=n;}draw();if(pos[0]===4&&pos[1]===4){mark(m);feedback(queue.length===8?'Bravo ! Sortie atteinte en 8 mouvements.':`Sortie atteinte en ${queue.length} mouvements. Essaie de faire mieux : 8 suffisent.`);}else feedback('Pas encore à la sortie. Ajoute ou corrige tes instructions.');}));hint(root,m.hint);const d=el('details');d.append(el('summary','Voir la correction après avoir essayé'),el('p',m.solution));root.append(d);draw();}
+function pixels(root,m){const lines=['0110110','1111111','1111111','0111110','0011100','0001000','0000000'];const target=lines.join('');const state=Array(49).fill(false);root.append(el('p','Clique sur les cases pour les allumer (1) ou les éteindre (0). Reproduis les lignes de haut en bas.'),el('pre',lines.join('\n')));const board=el('div','','board pixel');board.setAttribute('aria-label','Grille de pixels 7 par 7');root.append(board);const buttons=[];function update(i){const b=buttons[i];b.className='cell '+(state[i]?'on':'off');b.textContent=state[i]?'1':'0';b.setAttribute('aria-pressed',String(state[i]));}for(let i=0;i<49;i++){let b=btn('0',()=>{state[i]=!state[i];update(i);});b.setAttribute('aria-label',`Ligne ${Math.floor(i/7)+1}, colonne ${i%7+1}`);buttons.push(b);board.append(b);update(i);}const feedback=status(root);root.append(add(el('div','','row'),btn('Vérifier mon dessin',()=>{const errors=state.reduce((n,v,i)=>n+(Number(v)!==Number(target[i])),0);if(!errors){mark(m);feedback('Bravo ! C’est un cœur. Invente maintenant un autre dessin binaire sur papier.');}else feedback(`${errors} case(s) à corriger. Compare chaque ligne avec le code.`);}),btn('Effacer',()=>{state.fill(false);buttons.forEach((b,i)=>update(i));feedback('Grille effacée.');},true)));hint(root,m.hint);}
+function order(root,m){let sequence=m.initial.slice();root.append(el('p','Hypothèse : une première visite HTTPS, sans cache ni redirection. Monte ou descends les actions.'));const list=el('div');root.append(list);const feedback=status(root);function draw(focusIndex,dir){list.replaceChildren();sequence.forEach((step,i)=>{const row=el('div','','order-row');row.append(el('span',`${i+1}. ${m.steps[step]}`));const up=btn('↑',()=>move(i,-1),true),down=btn('↓',()=>move(i,1),true);up.disabled=i===0;down.disabled=i===sequence.length-1;up.setAttribute('aria-label','Monter '+m.steps[step]);down.setAttribute('aria-label','Descendre '+m.steps[step]);row.append(up,down);list.append(row);if(i===focusIndex){const chosen=dir===-1?up:down;(!chosen.disabled?chosen:dir===-1?down:up).focus();}});}function move(i,d){const j=i+d;if(j<0||j>=sequence.length)return;[sequence[i],sequence[j]]=[sequence[j],sequence[i]];draw(j,d);}root.append(add(el('div','','row'),btn('Vérifier l’ordre',()=>{let n=sequence.filter((v,i)=>v===i).length;if(n===sequence.length){mark(m);feedback('Exact ! Tu as reconstitué le parcours simplifié d’une requête.');}else feedback(`${n} étapes bien placées sur ${sequence.length}. Réessaie.`);}),btn('Recommencer',()=>{sequence=m.initial.slice();draw();feedback('Ordre initial restauré.');},true)));hint(root,m.hint);const d=el('details');d.append(el('summary','Voir la correction'),el('p',m.solution));root.append(d);draw();}
+function capacity(root,m){let choices=[['Corriger le clavier',1,6,true],['Corriger le bug de chargement',2,6,true],['Simplifier le filtre mobile',2,6,false],['Clarifier le libellé',1,2,false],['Mode sombre',2,2,false],['Favoris',3,3,false]];root.append(el('p','Règles : 5 jours-personne maximum, les deux indispensables doivent être incluses. Maximise la valeur fictive (points).'));const inputs=[];const totals=el('p');function calc(){let e=0,v=0;inputs.forEach((c,i)=>{if(c.checked){e+=choices[i][1];v+=choices[i][2];}});totals.textContent=`Effort : ${e}/5 jours · Valeur : ${v} points`;return [e,v];}choices.forEach((x,i)=>{let c=el('input');c.type='checkbox';c.addEventListener('change',calc);inputs.push(c);root.append(add(el('div','','option-row'),add(el('label'),c,el('span',`${x[0]} — ${x[1]} j · ${x[2]} pts${x[3]?' · Indispensable':''}`))));});totals.setAttribute('aria-live','polite');root.append(totals);const feedback=status(root);root.append(btn('Vérifier ma version',()=>{const [e,v]=calc();if(!inputs[0].checked||!inputs[1].checked){feedback('Il manque une fonctionnalité indispensable.');return;}if(e>5){feedback('Capacité dépassée. Retire une évolution.');return;}if(v===18){mark(m);feedback('Bravo ! Tu as trouvé la meilleure combinaison possible : 18 points en 5 jours.');}else feedback(`Version réalisable (${v} points), mais tu peux viser 18. Essaie une autre combinaison.`);}));hint(root,m.hint);const d=el('details');d.append(el('summary','Voir la correction'),el('p',m.solution));root.append(d);calc();}
+function creative(root,m){const tasks=el('ol');for(const t of m.tasks)tasks.append(el('li',t));root.append(tasks,el('h3','Auto-évaluation'));let checks=[];let finish=btn('Terminer la mission',()=>{mark(m);feedback('Mission auto-évaluée ! Garde ta création sur papier ou dans un fichier local et montre-la au tuteur à son retour.');});finish.disabled=true;for(const t of m.criteria){const c=el('input');c.type='checkbox';checks.push(c);c.addEventListener('change',()=>finish.disabled=!checks.every(x=>x.checked));root.append(add(el('div','','checkrow'),add(el('label'),c,el('span',t))));}const feedback=status(root);const d=el('details');d.append(el('summary','Un exemple pour t’inspirer'),el('p',m.sample));root.append(d,finish);}
+for(const t of [...new Set(missions.map(m=>m.theme))]){let o=el('option',t);o.value=t;$('theme').append(o);}$('duration').addEventListener('change',renderCatalog);$('theme').addEventListener('change',renderCatalog);
+$('export').addEventListener('click',()=>{let text='# Mon carnet des missions bonus\n\n'+missions.filter(m=>completed.has(m.id)).map(m=>`- [x] ${m.title} (${m.mins} min indicatives)`).join('\n')+'\n\n## Ce que j’ai découvert\n\n## Mes questions\n';let url=URL.createObjectURL(new Blob([text],{type:'text/markdown;charset=utf-8'}));let a=el('a');a.href=url;a.download='carnet-missions-bonus.md';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);});renderCatalog();
+</script></body></html>

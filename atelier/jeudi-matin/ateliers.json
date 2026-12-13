@@ -1,0 +1,18 @@
+[
+  {
+    "nom": "Robotique",
+    "categorie": "Technique"
+  },
+  {
+    "nom": "Design",
+    "categorie": "Création"
+  },
+  {
+    "nom": "Programmation",
+    "categorie": "Technique"
+  },
+  {
+    "nom": "Médiation",
+    "categorie": "Humain"
+  }
+]
