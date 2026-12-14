@@ -22,3 +22,5 @@ Ouvrir les trois ateliers localement, la V1 réelle du jeudi et les fiches. Si a
 
 ## Fin de matinée
 Récupérer une observation, une hypothèse, un KPI, une modification proposée, un garde-fou et une vérification pour le vendredi après-midi. Faire échanger les deux stagiaires. Si l’accès au CDN est bloqué, utiliser les Markdown directement et les ateliers locaux.
+
+    
